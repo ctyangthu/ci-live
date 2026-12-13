@@ -1,57 +1,42 @@
 {
- "checked": "2026-12-12",
+ "checked": "2026-12-14",
  "sources": [
   {
    "title": "桃園機場 即時航班",
-   "flights": 519,
+   "flights": 524,
    "days": [
-    "2026-12-11",
-    "2026-12-12",
-    "2026-12-13"
+    "2026-12-13",
+    "2026-12-14",
+    "2026-12-15"
    ],
-   "missing": [],
+   "missing": [
+    {
+     "day": "2026-12-13",
+     "airport": "TPE",
+     "io": "dep",
+     "no": "CI67",
+     "time": "00:15",
+     "other": "PRG"
+    },
+    {
+     "day": "2026-12-14",
+     "airport": "TPE",
+     "io": "arr",
+     "no": "CI7519",
+     "time": "17:35",
+     "other": "KUH"
+    },
+    {
+     "day": "2026-12-14",
+     "airport": "TPE",
+     "io": "dep",
+     "no": "CI7518",
+     "time": "06:05",
+     "other": "KUH"
+    }
+   ],
    "extra": [],
    "moved": [
-    {
-     "day": "2026-12-11",
-     "airport": "TPE",
-     "io": "arr",
-     "no": "AE5108",
-     "published": "10:00",
-     "ours": "10:25",
-     "other": "FOC",
-     "other_ours": "FOC"
-    },
-    {
-     "day": "2026-12-11",
-     "airport": "TPE",
-     "io": "dep",
-     "no": "CI81",
-     "published": "10:25",
-     "ours": "08:45",
-     "other": "LHR",
-     "other_ours": "LHR"
-    },
-    {
-     "day": "2026-12-12",
-     "airport": "TPE",
-     "io": "arr",
-     "no": "AE5108",
-     "published": "10:00",
-     "ours": "10:25",
-     "other": "FOC",
-     "other_ours": "FOC"
-    },
-    {
-     "day": "2026-12-12",
-     "airport": "TPE",
-     "io": "dep",
-     "no": "CI81",
-     "published": "10:25",
-     "ours": "08:45",
-     "other": "LHR",
-     "other_ours": "LHR"
-    },
     {
      "day": "2026-12-13",
      "airport": "TPE",
@@ -61,6 +46,56 @@
      "ours": "10:25",
      "other": "FOC",
      "other_ours": "FOC"
+    },
+    {
+     "day": "2026-12-14",
+     "airport": "TPE",
+     "io": "arr",
+     "no": "AE5108",
+     "published": "10:00",
+     "ours": "10:25",
+     "other": "FOC",
+     "other_ours": "FOC"
+    },
+    {
+     "day": "2026-12-14",
+     "airport": "TPE",
+     "io": "dep",
+     "no": "CI81",
+     "published": "10:25",
+     "ours": "08:45",
+     "other": "LHR",
+     "other_ours": "LHR"
+    },
+    {
+     "day": "2026-12-15",
+     "airport": "TPE",
+     "io": "arr",
+     "no": "AE5108",
+     "published": "10:00",
+     "ours": "10:25",
+     "other": "FOC",
+     "other_ours": "FOC"
+    },
+    {
+     "day": "2026-12-15",
+     "airport": "TPE",
+     "io": "dep",
+     "no": "CI112",
+     "published": "07:00",
+     "ours": "06:55",
+     "other": "HIJ",
+     "other_ours": "HIJ"
+    },
+    {
+     "day": "2026-12-15",
+     "airport": "TPE",
+     "io": "dep",
+     "no": "CI81",
+     "published": "10:25",
+     "ours": "08:55",
+     "other": "LHR",
+     "other_ours": "LHR"
     }
    ]
   },
@@ -68,7 +103,7 @@
    "title": "松山機場 當日航班",
    "flights": 16,
    "days": [
-    "2026-12-12"
+    "2026-12-14"
    ],
    "missing": [],
    "extra": [],
@@ -78,13 +113,13 @@
    "title": "松山機場 定期班表（週表）",
    "flights": 116,
    "days": [
-    "2026-12-12",
-    "2026-12-13",
     "2026-12-14",
     "2026-12-15",
     "2026-12-16",
     "2026-12-17",
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-20"
    ],
    "missing": [],
    "extra": [],
@@ -94,7 +129,7 @@
    "title": "清泉崗機場 當日航班",
    "flights": 4,
    "days": [
-    "2026-12-12"
+    "2026-12-14"
    ],
    "missing": [],
    "extra": [],
@@ -104,7 +139,7 @@
    "title": "清泉崗機場 定期班表（班號）",
    "flights": 4,
    "days": [
-    "2026-12-12"
+    "2026-12-14"
    ],
    "missing": [],
    "extra": [],
@@ -114,11 +149,11 @@
    "title": "高雄機場 當日航班",
    "flights": 24,
    "days": [
-    "2026-12-12"
+    "2026-12-14"
    ],
    "missing": [
     {
-     "day": "2026-12-12",
+     "day": "2026-12-14",
      "airport": "KHH",
      "io": "arr",
      "no": "CI7761",
@@ -126,7 +161,7 @@
      "other": "TAK"
     },
     {
-     "day": "2026-12-12",
+     "day": "2026-12-14",
      "airport": "KHH",
      "io": "dep",
      "no": "CI7760",
@@ -137,43 +172,21 @@
    "extra": [],
    "moved": [
     {
-     "day": "2026-12-12",
-     "airport": "KHH",
-     "io": "arr",
-     "no": "CI185",
-     "published": "14:10",
-     "ours": "14:15",
-     "other": "GMP",
-     "other_ours": "GMP"
-    },
-    {
-     "day": "2026-12-12",
+     "day": "2026-12-14",
      "airport": "KHH",
      "io": "dep",
-     "no": "CI126",
-     "published": "14:10",
-     "ours": "14:15",
-     "other": "NRT",
-     "other_ours": "NRT"
-    },
-    {
-     "day": "2026-12-12",
-     "airport": "KHH",
-     "io": "dep",
-     "no": "CI184",
-     "published": "07:10",
+     "no": "CI164",
+     "published": "07:05",
      "ours": "07:15",
-     "other": "GMP",
-     "other_ours": "GMP"
+     "other": "ICN",
+     "other_ours": "ICN"
     }
    ]
   },
   {
    "title": "高雄機場 定期班表（四週）",
-   "flights": 672,
+   "flights": 816,
    "days": [
-    "2026-12-12",
-    "2026-12-13",
     "2026-12-14",
     "2026-12-15",
     "2026-12-16",
@@ -194,7 +207,14 @@
     "2026-12-31",
     "2027-01-01",
     "2027-01-02",
-    "2027-01-03"
+    "2027-01-03",
+    "2027-01-04",
+    "2027-01-05",
+    "2027-01-06",
+    "2027-01-07",
+    "2027-01-08",
+    "2027-01-09",
+    "2027-01-10"
    ],
    "missing": [
     {
