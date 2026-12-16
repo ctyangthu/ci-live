@@ -24,9 +24,19 @@ AC_SEEN = {"CI7528": "32Q", "CI7529": "32Q"}
 # The PDF's 23:10 is right: it leaves about 1h45 later and its flying time matches the other days.
 KEEP_PDF_DEP = {("CI54", "BNE", "TPE")}
 # Times Taoyuan publishes, which both the PDF and TDX (as of the snapshot) disagree with: (no, o, d) →
-# (first, last, PDF/TDX departure, departure, arrival). CI81 is shown leaving at 10:45 on every November day seen
-# (11/10, 11/11, 11/20, 11/21); the arrival is not published, so it keeps the usual flying time (16:55 → 18:20).
-AIRPORT_TIMES = {("CI81", "TPE", "LHR"): ("2026-11-02", "2026-11-30", "09:20", "10:45", "18:20")}
+# [(first, last, departure)]. The arrival is not published, so it moves with the departure (the PDF's flying
+# time is kept). CI81 left at 10:45 on every November day seen (11/10, 11/11, 11/20, 11/21; PDF 09:20) and at
+# 10:25 on every December day seen (12/11–12/17; PDF 08:45–08:55, Issue 1 still current on 12/16).
+AIRPORT_TIMES = {("CI81", "TPE", "LHR"): [("2026-11-02", "2026-11-30", "10:45"),
+                                          ("2026-12-01", "2026-12-31", "10:25")]}
+
+
+def shift(t, minutes):
+    hhmm, plus = split_time(t)
+    h, m = map(int, hhmm.split(":"))
+    total = plus * 1440 + h * 60 + m + minutes
+    d, r = divmod(total, 1440)
+    return f"{r // 60:02d}:{r % 60:02d}" + (f"+{d}" if d else "")
 
 
 def split_time(arr):
@@ -136,9 +146,10 @@ def main():
             dep, arr = mapped(key, r)
             final[key] = (dep, arr, r["ac"], r["op"], False)
     for key, (dep, arr, ac, op, ex) in list(final.items()):
-        fix = AIRPORT_TIMES.get(key[1:])
-        if fix and fix[0] <= key[0].isoformat() <= fix[1] and dep == fix[2]:
-            final[key] = (fix[3], fix[4], ac, op, ex)
+        for first, last, new in AIRPORT_TIMES.get(key[1:], ()):
+            if first <= key[0].isoformat() <= last:
+                mins = lambda t: int(t[:2]) * 60 + int(t[3:5])
+                final[key] = (new, shift(arr, mins(new) - mins(dep)), ac, op, ex)
     ac_of = {(r["no"], r["o"], r["d"]): r["ac"] for r in pdf.values()}
     op_of = {(r["no"], r["o"], r["d"]): r["op"] for r in pdf.values()}
     for key, t in tdx.items():
